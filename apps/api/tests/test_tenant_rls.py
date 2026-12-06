@@ -21,7 +21,7 @@ async def _exercise_rls():
     admin = await asyncpg.connect(admin_url)
     try:
         await admin.execute(
-            "CREATE ROLE auditor LOGIN PASSWORD 'ci-auditor-password' "
+            "CREATE ROLE auditor LOGIN PASSWORD 'test' "
             "NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS"
         )
         await admin.execute("CREATE ROLE rla_policy_owner NOLOGIN BYPASSRLS")
