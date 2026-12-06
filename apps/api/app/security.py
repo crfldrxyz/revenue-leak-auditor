@@ -13,7 +13,7 @@ class Principal:
     email: str | None
 @lru_cache
 def jwks_client(url: str) -> PyJWKClient:
-    return PyJWKClient(url, cache_keys=True, lifespan=300)
+    return PyJWKClient(url, cache_keys=True, lifespan=300, timeout=5)
 def require_principal(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> Principal:
     settings = get_settings()
     if not settings.auth_configured:
