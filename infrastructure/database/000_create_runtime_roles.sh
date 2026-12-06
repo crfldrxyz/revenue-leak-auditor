@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+: "${APP_DB_PASSWORD:?APP_DB_PASSWORD must be set}"
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" -v app_password="$APP_DB_PASSWORD" <<'SQL'
+CREATE ROLE auditor LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+CREATE ROLE rla_policy_owner NOLOGIN BYPASSRLS;
+SQL
