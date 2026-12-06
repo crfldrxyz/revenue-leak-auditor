@@ -18,6 +18,17 @@ It intentionally does **not** implement CRM ingestion, workflow execution, auton
 
 ## Local setup
 
+For the web workspace, run these commands from the repository root:
+
+```bash
+npm install
+npm run dev
+```
+
+Use `npm run build` for a production build and `npm run preview` to preview it locally. The root npm manifest manages `apps/web` as a workspace.
+
+For the full Docker environment:
+
 1. Copy `.env.example` to `.env`.
 2. Replace the database superuser, application database, and Redis passwords with independent random secrets.
 3. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `AUTH_JWKS_URL`, and `AUTH_ISSUER` for the same Supabase project.
