@@ -2,16 +2,40 @@
 
 M1 foundation for an agency-focused revenue leakage and operational efficiency diagnostic platform.
 
-## Status
+## M1 scope
 
-M1 establishes the application shell, API, authentication boundary, organization workspaces, PostgreSQL tenant isolation, local infrastructure, and foundational tests. Audit ingestion, analysis agents, and reporting are intentionally out of scope for this milestone.
+This milestone provides a runnable workspace foundation: React/TypeScript application shell, FastAPI API, provider JWT verification, organization workspaces and membership, PostgreSQL row-level security, Docker development services, and CI checks.
+
+It intentionally does **not** implement CRM ingestion, workflow execution, autonomous agents, financial analysis, findings, or reports. Those belong to later milestones.
 
 ## Stack
 
-- Web: React, TypeScript, Vite, Tailwind CSS
-- API: Python, FastAPI, SQLAlchemy
-- Database: PostgreSQL with row-level security
-- Auth: Supabase-compatible JWT verification through configured JWKS
-- Infrastructure: Docker Compose, Redis
+- Web: React 19, TypeScript, Vite, Tailwind CSS
+- API: Python 3.12, FastAPI, SQLAlchemy async
+- Database: PostgreSQL 16 with forced RLS
+- Identity: Supabase-compatible JWT/JWKS validation
+- Infrastructure: Docker Compose, Redis 7, GitHub Actions
 
-See `docs/architecture.md` and `docs/security.md` for implementation boundaries.
+## Local setup
+
+1. Copy `.env.example` to `.env`.
+2. Replace the database superuser, application database, and Redis passwords with independent random secrets.
+3. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `AUTH_JWKS_URL`, and `AUTH_ISSUER` for the same Supabase project.
+4. Confirm the project's JWT signing algorithm is supported (RS256 or ES256) and that its issuer/audience match the configured values.
+5. Run `docker compose up --build`.
+6. Open `http://localhost:5173`; API health endpoints are at `http://localhost:8000/health/live` and `/health/ready`.
+
+The PostgreSQL init scripts run only for a new database volume. If you change initial database credentials or bootstrap SQL, recreate the local volume with `docker compose down -v` (this deletes local database data).
+
+## Repository map
+
+- `apps/web`: browser application
+- `apps/api`: FastAPI service and tests
+- `infrastructure/database`: database bootstrap and RLS policies
+- `docs`: architecture, security model, M1 acceptance
+
+## Important security notes
+
+The API uses the non-superuser `auditor` database role with `NOBYPASSRLS`. A separate NOLOGIN BYPASSRLS role owns only the membership helper functions required to avoid recursive RLS evaluation. Do not configure the API to connect as `postgres` or another superuser.
+
+Before production deployment, complete the unchecked verification items in [M1 acceptance](docs/m1-acceptance.md), including cross-tenant integration tests against PostgreSQL and a real identity-provider staging test. A successful build alone is not a production security certification.
