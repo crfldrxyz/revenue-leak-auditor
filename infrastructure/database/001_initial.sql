@@ -25,6 +25,7 @@ AS $$ SELECT EXISTS(SELECT 1 FROM public.memberships m WHERE m.organization_id=t
 CREATE FUNCTION app_is_org_admin(target_org uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,public
 AS $$ SELECT EXISTS(SELECT 1 FROM public.memberships m WHERE m.organization_id=target_org AND m.user_id=app_current_user_id() AND m.role IN ('owner','admin')) $$;
+GRANT USAGE ON SCHEMA public TO rla_policy_owner;
 GRANT SELECT ON memberships TO rla_policy_owner;
 -- Transfer helper ownership to a non-login BYPASSRLS role so FORCE RLS does not recurse.
 GRANT CREATE ON SCHEMA public TO rla_policy_owner;
