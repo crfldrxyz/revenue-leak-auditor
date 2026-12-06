@@ -1,0 +1,17 @@
+{
+  "name": "revenue-leak-auditor",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=revenue-leak-auditor-web",
+    "build": "npm run build --workspace=revenue-leak-auditor-web",
+    "preview": "npm run preview --workspace=revenue-leak-auditor-web"
+  }
+}
